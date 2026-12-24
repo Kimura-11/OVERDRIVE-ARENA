@@ -1,0 +1,85 @@
+# Visual Studio / MSBuild
+.vs/
+build/
+x64/
+Win32/
+*.user
+*.aps
+*.ncb
+*.sdf
+*.opensdf
+*.VC.db
+*.VC.opendb
+ipch/
+enc_temp_folder/
+
+# Precompiled headers / intermediate objects
+*.pch
+*.obj
+!Game/assets/model/car.obj
+!Game/assets/model/ball.obj
+!source_assets/**/*.obj
+*.ilk
+*.pdb
+*.tlog
+*.log
+*.idb
+
+# OS junk
+Thumbs.db
+.DS_Store
+
+# 参考資料(本家の画面を含む。コミットしない)
+docs/reference/
+
+# 実験の出力(docs/experiments/curve_lag/: 再生成できる計測結果・ログ・画像。README・スクリプト・パッチ・ランプ断面の入力データは含める)
+docs/experiments/**/*.csv
+docs/experiments/**/*_out.txt
+docs/experiments/**/*_err.txt
+docs/experiments/**/*_tables.txt
+docs/experiments/**/verify*.txt
+docs/experiments/**/regress_shape_*.txt
+docs/experiments/**/geom_hash_*.txt
+docs/experiments/**/geom_check_*.txt
+docs/experiments/**/goal_check_*.txt
+docs/experiments/**/goal_depth.txt
+docs/experiments/**/goal_judge_*.txt
+docs/experiments/**/dome_probe_*.txt
+docs/experiments/**/dome_bounce_*.txt
+docs/experiments/**/sliver_probe_*.txt
+docs/experiments/**/diag1_by_wheelstate.txt
+docs/experiments/**/vel_rotation_summary.txt
+docs/experiments/**/ramp_shape_lanes.txt
+docs/experiments/**/screens/
+# アシストの見える化の撮影(tests/rpc/assist_visual_capture.ps1 の出力。再生成できる画像)
+docs/experiments/assist_visual/shots/
+
+# Debugビルドの3D表示の撮影(tests/rpc/assist_debug_capture.ps1 の出力。再生成できる画像)
+docs/experiments/assist_debug/shots/
+
+# 実行時に書き換わるファイル(ImGuiのレイアウト、ImGuiの「保存」ボタンで作られる設定。無くても既定値で起動・動作する)
+Game/imgui.ini
+Game/settings/
+docs/experiments/**/rpc_shots/*.png
+docs/experiments/**/stage2_fit_shots*/
+
+# 本家の参考素材・撮影(大きい画像・動画。別のPCには渡さない。テキストの記録・スクリプトは対象外)
+docs/experiments/camera/rl_ref/
+docs/experiments/camera/shots/
+docs/experiments/drift/rl_ref/
+docs/experiments/drift/shots/
+docs/experiments/ball_model/shots/
+docs/experiments/boost_effect/shots/
+docs/experiments/hud2d/shots/
+docs/experiments/impact_spark/rl_ref/
+docs/experiments/impact_spark/shots/
+
+# docs の PDF(元のMarkdownがリポジトリにあるものだけ。Markdownから作り直せる)
+docs/実装詳細リファレンス.pdf
+docs/審査会説明ガイド.pdf
+docs/設計判断と選択理由.pdf
+
+# PCごとのImGuiウィンドウ配置（追跡しない）や、生成物
+/imgui.ini
+tools/sfx/__pycache__/
+docs/experiments/hud2d/

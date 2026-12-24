@@ -1,0 +1,1330 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="camera">
+      <UniqueIdentifier>{7B8113B1-33D6-5E5D-BF30-EB265D1208DC}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="sound">
+      <UniqueIdentifier>{A4D7E2B8-5C31-4E96-8B0F-2D9A6C1E7F53}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="post">
+      <UniqueIdentifier>{6B4E1D93-2A57-4C08-8F3A-9D1C7E5B2A46}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="effects">
+      <UniqueIdentifier>{3C1D6A52-8E4B-4F7A-9B0D-5A2E7C1F4D81}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="effects\defs">
+      <UniqueIdentifier>{6F9B2E07-1A3D-4C58-8E72-B4D0A9C35E16}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="effects\defs\goalexplosion">
+      <UniqueIdentifier>{9D2A7C41-5E83-4B16-A0F4-3C8E1B6D72A9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="gameplay">
+      <UniqueIdentifier>{4214F5C3-500C-5721-BBDD-96392BEACC95}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assist">
+      <UniqueIdentifier>{5F2B8C47-91D3-4A6E-B07C-3E8D1A59C2F6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assist\defs">
+      <UniqueIdentifier>{C93E1A75-4B28-4F0D-96A1-D7B50E8F3C24}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="hud">
+      <UniqueIdentifier>{8D3A5E14-62B7-4F19-A0C3-7E91B5D2F468}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="hud\elements">
+      <UniqueIdentifier>{A27C94F0-3B58-4D6E-8F21-C5E07A1B9D34}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="menu">
+      <UniqueIdentifier>{5E2B7C91-0D4A-4F63-B8E5-3A9C1D7F2B60}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ui">
+      <UniqueIdentifier>{8C1F4A52-6B3D-4E97-A0C8-2D5E9B7F3A14}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="physics">
+      <UniqueIdentifier>{A5DD0ADE-C2D6-5A95-BA89-7905D078D773}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="scene">
+      <UniqueIdentifier>{9591ED1E-AA3B-521B-9D5C-4B1EB5D6D4B7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="shader">
+      <UniqueIdentifier>{45BDBEC7-1FD4-5023-A3DF-5DF70C9CC27E}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="system">
+      <UniqueIdentifier>{CF702B74-7ADC-50E9-AC2E-FB307120C977}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="system\imgui">
+      <UniqueIdentifier>{2A9E38E1-88FC-5EBC-9489-21A668838AC1}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Application.cpp">
+    </ClCompile>
+    <ClCompile Include="camera\CameraChase.cpp">
+      <Filter>camera</Filter>
+    </ClCompile>
+    <ClCompile Include="camera\SpectateCameraRig.cpp">
+      <Filter>camera</Filter>
+    </ClCompile>
+    <ClCompile Include="camera\CameraSettings.cpp">
+      <Filter>camera</Filter>
+    </ClCompile>
+    <ClCompile Include="game.cpp">
+    </ClCompile>
+    <ClCompile Include="AppConfig.cpp">
+    </ClCompile>
+    <ClCompile Include="DebugCommandDispatcher.cpp">
+    </ClCompile>
+    <ClCompile Include="gameplay\Arena.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\ArenaBackdrop.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\ArenaDeco.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\ArenaDecoParams.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\Crowd.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\CrowdMood.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\CrowdParams.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\GoalFrameBand.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\GoalPostHit.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\BoostPads.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\BoostPadView.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\BallMarker.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\BallGoalLine.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\MenuStage.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\MenuFlow.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\TitleBackdropMatch.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\StageDim.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\DirectorCamera.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\AutoCamera.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="system\InputDevice.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\ArenaGeometry.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="effects\defs\BoostEffect.cpp">
+      <Filter>effects\defs</Filter>
+    </ClCompile>
+    <ClCompile Include="effects\defs\BoostEffectParams.cpp">
+      <Filter>effects\defs</Filter>
+    </ClCompile>
+    <ClCompile Include="effects\defs\ImpactSparkEffect.cpp">
+      <Filter>effects\defs</Filter>
+    </ClCompile>
+    <ClCompile Include="effects\defs\ImpactSparkParams.cpp">
+      <Filter>effects\defs</Filter>
+    </ClCompile>
+    <ClCompile Include="effects\defs\JumpEffect.cpp">
+      <Filter>effects\defs</Filter>
+    </ClCompile>
+    <ClCompile Include="effects\defs\JumpEffectParams.cpp">
+      <Filter>effects\defs</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\BallArrow.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="system\ParticleRenderer.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="post\PostProcess.cpp">
+      <Filter>post</Filter>
+    </ClCompile>
+    <ClCompile Include="post\PostRegistry.cpp">
+      <Filter>post</Filter>
+    </ClCompile>
+    <ClCompile Include="post\FxaaPass.cpp">
+      <Filter>post</Filter>
+    </ClCompile>
+    <ClCompile Include="post\BloomPass.cpp">
+      <Filter>post</Filter>
+    </ClCompile>
+    <ClCompile Include="system\GlowTarget.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\GpuProfiler.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\BallOcclusion.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\ShadowMap.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\ShaderCache.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\SceneTarget.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="sound\WavDecoder.cpp">
+      <Filter>sound</Filter>
+    </ClCompile>
+    <ClCompile Include="sound\NullBackend.cpp">
+      <Filter>sound</Filter>
+    </ClCompile>
+    <ClCompile Include="sound\XAudio2Backend.cpp">
+      <Filter>sound</Filter>
+    </ClCompile>
+    <ClCompile Include="sound\PlaceholderTones.cpp">
+      <Filter>sound</Filter>
+    </ClCompile>
+    <ClCompile Include="sound\SoundBank.cpp">
+      <Filter>sound</Filter>
+    </ClCompile>
+    <ClCompile Include="sound\SoundSettings.cpp">
+      <Filter>sound</Filter>
+    </ClCompile>
+    <ClCompile Include="sound\VoicePool.cpp">
+      <Filter>sound</Filter>
+    </ClCompile>
+    <ClCompile Include="sound\SoundSystem.cpp">
+      <Filter>sound</Filter>
+    </ClCompile>
+    <ClCompile Include="sound\BgmSyncTest.cpp">
+      <Filter>sound</Filter>
+    </ClCompile>
+    <ClCompile Include="sound\SoundRegistry.cpp">
+      <Filter>sound</Filter>
+    </ClCompile>
+    <ClCompile Include="sound\CarLoopController.cpp">
+      <Filter>sound</Filter>
+    </ClCompile>
+    <ClCompile Include="sound\CrowdSoundController.cpp">
+      <Filter>sound</Filter>
+    </ClCompile>
+    <ClCompile Include="system\RenderSettings.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\Hud2D.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\DebugDraw3D.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="assist\AssistSystem.cpp">
+      <Filter>assist</Filter>
+    </ClCompile>
+    <ClCompile Include="assist\AssistSettings.cpp">
+      <Filter>assist</Filter>
+    </ClCompile>
+    <ClCompile Include="assist\AssistRegistry.cpp">
+      <Filter>assist</Filter>
+    </ClCompile>
+    <ClCompile Include="assist\defs\NoopAssist.cpp">
+      <Filter>assist\defs</Filter>
+    </ClCompile>
+    <ClCompile Include="assist\defs\SteerSlowAssist.cpp">
+      <Filter>assist\defs</Filter>
+    </ClCompile>
+    <ClCompile Include="hud\HudSystem.cpp">
+      <Filter>hud</Filter>
+    </ClCompile>
+    <ClCompile Include="hud\HudRegistry.cpp">
+      <Filter>hud</Filter>
+    </ClCompile>
+    <ClCompile Include="hud\ScoreboardText.cpp">
+      <Filter>hud</Filter>
+    </ClCompile>
+    <ClCompile Include="hud\elements\ScoreboardHud.cpp">
+      <Filter>hud\elements</Filter>
+    </ClCompile>
+    <ClCompile Include="hud\SpectateHudText.cpp">
+      <Filter>hud</Filter>
+    </ClCompile>
+    <ClCompile Include="hud\KickoffCountdownText.cpp">
+      <Filter>hud</Filter>
+    </ClCompile>
+    <ClCompile Include="hud\elements\KickoffCountdownHud.cpp">
+      <Filter>hud\elements</Filter>
+    </ClCompile>
+    <ClCompile Include="hud\OvertimeBannerText.cpp">
+      <Filter>hud</Filter>
+    </ClCompile>
+    <ClCompile Include="hud\elements\OvertimeBannerHud.cpp">
+      <Filter>hud\elements</Filter>
+    </ClCompile>
+    <ClCompile Include="hud\ReplayHudText.cpp">
+      <Filter>hud</Filter>
+    </ClCompile>
+    <ClCompile Include="hud\elements\ReplayHud.cpp">
+      <Filter>hud\elements</Filter>
+    </ClCompile>
+    <ClCompile Include="hud\HudNames.cpp">
+      <Filter>hud</Filter>
+    </ClCompile>
+    <ClCompile Include="hud\NameTagText.cpp">
+      <Filter>hud</Filter>
+    </ClCompile>
+    <ClCompile Include="hud\elements\NameTagHud.cpp">
+      <Filter>hud\elements</Filter>
+    </ClCompile>
+    <ClCompile Include="hud\BallOutlineText.cpp">
+      <Filter>hud</Filter>
+    </ClCompile>
+    <ClCompile Include="hud\elements\BallOutlineHud.cpp">
+      <Filter>hud\elements</Filter>
+    </ClCompile>
+    <ClCompile Include="hud\elements\SpectateHud.cpp">
+      <Filter>hud\elements</Filter>
+    </ClCompile>
+    <ClInclude Include="hud\SpectateHudText.h">
+      <Filter>hud</Filter>
+    </ClInclude>
+    <ClInclude Include="hud\elements\SpectateHud.h">
+      <Filter>hud\elements</Filter>
+    </ClInclude>
+    <ClInclude Include="hud\KickoffCountdownText.h">
+      <Filter>hud</Filter>
+    </ClInclude>
+    <ClInclude Include="hud\elements\KickoffCountdownHud.h">
+      <Filter>hud\elements</Filter>
+    </ClInclude>
+    <ClInclude Include="hud\OvertimeBannerText.h">
+      <Filter>hud</Filter>
+    </ClInclude>
+    <ClInclude Include="hud\elements\OvertimeBannerHud.h">
+      <Filter>hud\elements</Filter>
+    </ClInclude>
+    <ClInclude Include="hud\ReplayHudText.h">
+      <Filter>hud</Filter>
+    </ClInclude>
+    <ClInclude Include="hud\elements\ReplayHud.h">
+      <Filter>hud\elements</Filter>
+    </ClInclude>
+    <ClInclude Include="hud\HudNames.h">
+      <Filter>hud</Filter>
+    </ClInclude>
+    <ClInclude Include="hud\HudVisibility.h">
+      <Filter>hud</Filter>
+    </ClInclude>
+    <ClInclude Include="hud\NameTagText.h">
+      <Filter>hud</Filter>
+    </ClInclude>
+    <ClInclude Include="hud\elements\NameTagHud.h">
+      <Filter>hud\elements</Filter>
+    </ClInclude>
+    <ClInclude Include="hud\BallOutlineText.h">
+      <Filter>hud</Filter>
+    </ClInclude>
+    <ClInclude Include="hud\elements\BallOutlineHud.h">
+      <Filter>hud\elements</Filter>
+    </ClInclude>
+    <ClCompile Include="hud\elements\BoostMeterHud.cpp">
+      <Filter>hud\elements</Filter>
+    </ClCompile>
+    <ClCompile Include="menu\MenuSystem.cpp">
+      <Filter>menu</Filter>
+    </ClCompile>
+    <ClCompile Include="menu\MenuInput.cpp">
+      <Filter>menu</Filter>
+    </ClCompile>
+    <ClCompile Include="menu\MenuInputFilter.cpp">
+      <Filter>menu</Filter>
+    </ClCompile>
+    <ClCompile Include="menu\MenuView.cpp">
+      <Filter>menu</Filter>
+    </ClCompile>
+    <ClCompile Include="ui\UiParts.cpp">
+      <Filter>ui</Filter>
+    </ClCompile>
+    <ClCompile Include="menu\ScreenMenu.cpp">
+      <Filter>menu</Filter>
+    </ClCompile>
+    <ClCompile Include="menu\MenuSelfTest.cpp">
+      <Filter>menu</Filter>
+    </ClCompile>
+    <ClCompile Include="menu\PauseMenu.cpp">
+      <Filter>menu</Filter>
+    </ClCompile>
+    <ClCompile Include="menu\SettingsPages.cpp">
+      <Filter>menu</Filter>
+    </ClCompile>
+    <ClCompile Include="menu\SettingsStore.cpp">
+      <Filter>menu</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\GameEvents.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\BallTouchHistory.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\GoalBlast.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\GoalReplay.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="effects\EffectSystem.cpp">
+      <Filter>effects</Filter>
+    </ClCompile>
+    <ClCompile Include="effects\EffectRegistry.cpp">
+      <Filter>effects</Filter>
+    </ClCompile>
+    <ClCompile Include="effects\BoostFxSim.cpp">
+      <Filter>effects</Filter>
+    </ClCompile>
+    <ClCompile Include="effects\WindFxSim.cpp">
+      <Filter>effects</Filter>
+    </ClCompile>
+    <ClCompile Include="effects\defs\SupersonicWindEffect.cpp">
+      <Filter>effects\defs</Filter>
+    </ClCompile>
+    <ClCompile Include="effects\defs\SupersonicWindParams.cpp">
+      <Filter>effects\defs</Filter>
+    </ClCompile>
+    <ClCompile Include="effects\defs\ProbeEffect.cpp">
+      <Filter>effects\defs</Filter>
+    </ClCompile>
+    <ClCompile Include="effects\defs\SoftParticleParams.cpp">
+      <Filter>effects\defs</Filter>
+    </ClCompile>
+    <ClCompile Include="effects\defs\GlowParams.cpp">
+      <Filter>effects\defs</Filter>
+    </ClCompile>
+    <ClCompile Include="effects\defs\GoalTextEffect.cpp">
+      <Filter>effects\defs</Filter>
+    </ClCompile>
+    <ClCompile Include="effects\defs\goalexplosion\GoalExplosionCore.cpp">
+      <Filter>effects\defs\goalexplosion</Filter>
+    </ClCompile>
+    <ClCompile Include="effects\defs\goalexplosion\GoalExplosionEffect.cpp">
+      <Filter>effects\defs\goalexplosion</Filter>
+    </ClCompile>
+    <ClCompile Include="effects\defs\goalexplosion\GoalExplosionParams.cpp">
+      <Filter>effects\defs\goalexplosion</Filter>
+    </ClCompile>
+    <ClCompile Include="effects\defs\goalexplosion\GoalExplosionRecipes.cpp">
+      <Filter>effects\defs\goalexplosion</Filter>
+    </ClCompile>
+    <ClCompile Include="effects\defs\goalexplosion\GoalExplosionSpecial.cpp">
+      <Filter>effects\defs\goalexplosion</Filter>
+    </ClCompile>
+    <ClCompile Include="effects\GoalExplosionSim.cpp">
+      <Filter>effects</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\GoalExplosionStyle.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\GoalExplosionPrefs.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\GoalExplosionPreview.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\CarModel.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\BallModel.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\Ball.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\BotAI.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\BotDrive.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\BotTeam.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="gameplay\Car.cpp">
+      <Filter>gameplay</Filter>
+    </ClCompile>
+    <ClCompile Include="main.cpp">
+    </ClCompile>
+    <ClCompile Include="pch.cpp">
+    </ClCompile>
+    <ClCompile Include="physics\NullPhysicsWorld.cpp">
+      <Filter>physics</Filter>
+    </ClCompile>
+    <ClCompile Include="scene\ArenaScene.cpp">
+      <Filter>scene</Filter>
+    </ClCompile>
+    <ClCompile Include="scene\TitleScene.cpp">
+      <Filter>scene</Filter>
+    </ClCompile>
+    <ClCompile Include="scene\ResultScene.cpp">
+      <Filter>scene</Filter>
+    </ClCompile>
+    <ClCompile Include="scene\SelectScene.cpp">
+      <Filter>scene</Filter>
+    </ClCompile>
+    <ClCompile Include="scene\VsBotSetupScene.cpp">
+      <Filter>scene</Filter>
+    </ClCompile>
+    <ClCompile Include="scene\LoadingScene.cpp">
+      <Filter>scene</Filter>
+    </ClCompile>
+    <ClCompile Include="scene\TitleIntro.cpp">
+      <Filter>scene</Filter>
+    </ClCompile>
+    <ClCompile Include="scene\MenuBgmDirector.cpp">
+      <Filter>scene</Filter>
+    </ClCompile>
+    <ClCompile Include="scene\LoadingScreen.cpp">
+      <Filter>scene</Filter>
+    </ClCompile>
+    <ClCompile Include="scene\GoalExplosionSelectScene.cpp">
+      <Filter>scene</Filter>
+    </ClCompile>
+    <ClCompile Include="system\BoxDrawer.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\C3DShape.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\CConeMesh.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\CCylinderMesh.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\CLineMesh.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\CShader.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\CTexture.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\MipTexture.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\CapsuleDrawer.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\ConeDrawer.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\CylinderDrawer.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\DebugRpcServer.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\InputBindingStore.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\TuningStore.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\TuningWindows.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\DebugUI.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\LineDrawer.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\Logger.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\SphereDrawer.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\TriangleDrawer.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\camera.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\collision.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\dx11helper.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\imgui\imgui.cpp">
+      <Filter>system\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="system\imgui\imgui_demo.cpp">
+      <Filter>system\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="system\imgui\imgui_draw.cpp">
+      <Filter>system\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="system\imgui\imgui_impl_dx11.cpp">
+      <Filter>system\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="system\imgui\imgui_impl_win32.cpp">
+      <Filter>system\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="system\imgui\imgui_tables.cpp">
+      <Filter>system\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="system\imgui\imgui_widgets.cpp">
+      <Filter>system\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="system\meshmanager.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\renderer.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\scenemanager.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\stb.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\stbperlin.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="system\utility.cpp">
+      <Filter>system</Filter>
+    </ClCompile>
+    <ClCompile Include="physics\BulletPhysicsWorld.cpp">
+      <Filter>physics</Filter>
+    </ClCompile>
+    <ClCompile Include="physics\BulletPhysicsWorldCarBall.cpp">
+      <Filter>physics</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Application.h">
+    </ClInclude>
+    <ClInclude Include="resource.h">
+    </ClInclude>
+    <ClInclude Include="camera\CameraChase.h">
+      <Filter>camera</Filter>
+    </ClInclude>
+    <ClInclude Include="camera\SpectateCameraRig.h">
+      <Filter>camera</Filter>
+    </ClInclude>
+    <ClInclude Include="camera\CameraSettings.h">
+      <Filter>camera</Filter>
+    </ClInclude>
+    <ClInclude Include="fpscontrol.h">
+    </ClInclude>
+    <ClInclude Include="game.h">
+    </ClInclude>
+    <ClInclude Include="AppConfig.h">
+    </ClInclude>
+    <ClInclude Include="DebugCommandDispatcher.h">
+    </ClInclude>
+    <ClInclude Include="gameplay\Arena.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\ArenaBackdrop.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\ArenaDeco.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\ArenaDecoParams.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\Crowd.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\CrowdMood.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\CrowdParams.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\GoalFrameBand.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\GoalPostHit.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\BoostPads.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\BoostPadView.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\BallMarker.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\BallGoalLine.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\MenuStage.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\MenuFlow.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\TitleBackdropMatch.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\StageDim.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\DirectorCamera.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\AutoCamera.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="system\InputDevice.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\MenuStageParams.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\ArenaGeometry.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\ArenaMesh.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="effects\ISustainedEffect.h">
+      <Filter>effects</Filter>
+    </ClInclude>
+    <ClInclude Include="effects\defs\BoostEffect.h">
+      <Filter>effects\defs</Filter>
+    </ClInclude>
+    <ClInclude Include="effects\defs\BoostEffectParams.h">
+      <Filter>effects\defs</Filter>
+    </ClInclude>
+    <ClInclude Include="effects\defs\ImpactSparkEffect.h">
+      <Filter>effects\defs</Filter>
+    </ClInclude>
+    <ClInclude Include="effects\defs\ImpactSparkParams.h">
+      <Filter>effects\defs</Filter>
+    </ClInclude>
+    <ClInclude Include="effects\defs\JumpEffect.h">
+      <Filter>effects\defs</Filter>
+    </ClInclude>
+    <ClInclude Include="effects\defs\JumpEffectParams.h">
+      <Filter>effects\defs</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\GameEvents.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\BallTouchHistory.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\GoalBlast.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\GoalReplay.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\KickoffLayout.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="effects\IEffect.h">
+      <Filter>effects</Filter>
+    </ClInclude>
+    <ClInclude Include="effects\EffectSystem.h">
+      <Filter>effects</Filter>
+    </ClInclude>
+    <ClInclude Include="effects\EffectRegistry.h">
+      <Filter>effects</Filter>
+    </ClInclude>
+    <ClInclude Include="effects\BoostFxSim.h">
+      <Filter>effects</Filter>
+    </ClInclude>
+    <ClInclude Include="effects\WindFxSim.h">
+      <Filter>effects</Filter>
+    </ClInclude>
+    <ClInclude Include="effects\defs\SupersonicWindEffect.h">
+      <Filter>effects\defs</Filter>
+    </ClInclude>
+    <ClInclude Include="effects\defs\SupersonicWindParams.h">
+      <Filter>effects\defs</Filter>
+    </ClInclude>
+    <ClInclude Include="effects\FxSimHash.h">
+      <Filter>effects</Filter>
+    </ClInclude>
+    <ClInclude Include="effects\defs\ProbeEffect.h">
+      <Filter>effects\defs</Filter>
+    </ClInclude>
+    <ClInclude Include="effects\defs\SoftParticleParams.h">
+      <Filter>effects\defs</Filter>
+    </ClInclude>
+    <ClInclude Include="effects\defs\GlowParams.h">
+      <Filter>effects\defs</Filter>
+    </ClInclude>
+    <ClInclude Include="effects\defs\GoalTextEffect.h">
+      <Filter>effects\defs</Filter>
+    </ClInclude>
+    <ClInclude Include="effects\defs\goalexplosion\GoalExplosionCore.h">
+      <Filter>effects\defs\goalexplosion</Filter>
+    </ClInclude>
+    <ClInclude Include="effects\defs\goalexplosion\GoalExplosionEffect.h">
+      <Filter>effects\defs\goalexplosion</Filter>
+    </ClInclude>
+    <ClInclude Include="effects\defs\goalexplosion\GoalExplosionParams.h">
+      <Filter>effects\defs\goalexplosion</Filter>
+    </ClInclude>
+    <ClInclude Include="effects\defs\goalexplosion\GoalExplosionRecipes.h">
+      <Filter>effects\defs\goalexplosion</Filter>
+    </ClInclude>
+    <ClInclude Include="effects\EffectArenaInfo.h">
+      <Filter>effects</Filter>
+    </ClInclude>
+    <ClInclude Include="effects\GoalExplosionSim.h">
+      <Filter>effects</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\GoalExplosionStyle.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\GoalExplosionPrefs.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\GoalExplosionPreview.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\BallArrow.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="system\ParticleRenderer.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="post\IPostPass.h">
+      <Filter>post</Filter>
+    </ClInclude>
+    <ClInclude Include="post\PostProcess.h">
+      <Filter>post</Filter>
+    </ClInclude>
+    <ClInclude Include="post\FxaaPass.h">
+      <Filter>post</Filter>
+    </ClInclude>
+    <ClInclude Include="post\BloomPass.h">
+      <Filter>post</Filter>
+    </ClInclude>
+    <ClInclude Include="system\GlowTarget.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\GpuProfiler.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\BallOcclusion.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\ShadowMap.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\ShaderCache.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\SceneTarget.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="sound\SoundTypes.h">
+      <Filter>sound</Filter>
+    </ClInclude>
+    <ClInclude Include="sound\WavDecoder.h">
+      <Filter>sound</Filter>
+    </ClInclude>
+    <ClInclude Include="sound\IAudioBackend.h">
+      <Filter>sound</Filter>
+    </ClInclude>
+    <ClInclude Include="sound\NullBackend.h">
+      <Filter>sound</Filter>
+    </ClInclude>
+    <ClInclude Include="sound\XAudio2Backend.h">
+      <Filter>sound</Filter>
+    </ClInclude>
+    <ClInclude Include="sound\PlaceholderTones.h">
+      <Filter>sound</Filter>
+    </ClInclude>
+    <ClInclude Include="sound\SoundBank.h">
+      <Filter>sound</Filter>
+    </ClInclude>
+    <ClInclude Include="sound\SoundSettings.h">
+      <Filter>sound</Filter>
+    </ClInclude>
+    <ClInclude Include="sound\VoicePool.h">
+      <Filter>sound</Filter>
+    </ClInclude>
+    <ClInclude Include="sound\SoundSystem.h">
+      <Filter>sound</Filter>
+    </ClInclude>
+    <ClInclude Include="sound\BgmSyncTest.h">
+      <Filter>sound</Filter>
+    </ClInclude>
+    <ClInclude Include="sound\SoundRegistry.h">
+      <Filter>sound</Filter>
+    </ClInclude>
+    <ClInclude Include="sound\CarLoopController.h">
+      <Filter>sound</Filter>
+    </ClInclude>
+    <ClInclude Include="sound\CrowdSoundController.h">
+      <Filter>sound</Filter>
+    </ClInclude>
+    <ClInclude Include="sound\SoundFrameState.h">
+      <Filter>sound</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\SupersonicGate.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="system\RenderSettings.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\Hud2D.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\DebugDraw3D.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="hud\IHudElement.h">
+      <Filter>hud</Filter>
+    </ClInclude>
+    <ClInclude Include="assist\AssistTypes.h">
+      <Filter>assist</Filter>
+    </ClInclude>
+    <ClInclude Include="assist\IAssist.h">
+      <Filter>assist</Filter>
+    </ClInclude>
+    <ClInclude Include="assist\AssistSystem.h">
+      <Filter>assist</Filter>
+    </ClInclude>
+    <ClInclude Include="assist\AssistSettings.h">
+      <Filter>assist</Filter>
+    </ClInclude>
+    <ClInclude Include="assist\defs\NoopAssist.h">
+      <Filter>assist\defs</Filter>
+    </ClInclude>
+    <ClInclude Include="assist\defs\SteerSlowAssist.h">
+      <Filter>assist\defs</Filter>
+    </ClInclude>
+    <ClInclude Include="hud\HudSystem.h">
+      <Filter>hud</Filter>
+    </ClInclude>
+    <ClInclude Include="hud\elements\BoostMeterHud.h">
+      <Filter>hud\elements</Filter>
+    </ClInclude>
+    <ClInclude Include="menu\MenuTypes.h">
+      <Filter>menu</Filter>
+    </ClInclude>
+    <ClInclude Include="menu\MenuSystem.h">
+      <Filter>menu</Filter>
+    </ClInclude>
+    <ClInclude Include="menu\MenuInput.h">
+      <Filter>menu</Filter>
+    </ClInclude>
+    <ClInclude Include="menu\MenuInputFilter.h">
+      <Filter>menu</Filter>
+    </ClInclude>
+    <ClInclude Include="menu\MenuView.h">
+      <Filter>menu</Filter>
+    </ClInclude>
+    <ClInclude Include="ui\UiParts.h">
+      <Filter>ui</Filter>
+    </ClInclude>
+    <ClInclude Include="ui\UiTheme.h">
+      <Filter>ui</Filter>
+    </ClInclude>
+    <ClInclude Include="menu\ScreenMenu.h">
+      <Filter>menu</Filter>
+    </ClInclude>
+    <ClInclude Include="menu\IMenuScene.h">
+      <Filter>menu</Filter>
+    </ClInclude>
+    <ClInclude Include="menu\MenuSelfTest.h">
+      <Filter>menu</Filter>
+    </ClInclude>
+    <ClInclude Include="menu\PauseMenu.h">
+      <Filter>menu</Filter>
+    </ClInclude>
+    <ClInclude Include="menu\SettingsPages.h">
+      <Filter>menu</Filter>
+    </ClInclude>
+    <ClInclude Include="menu\SettingsStore.h">
+      <Filter>menu</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\CarModel.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\BallModel.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\CarType.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\Ball.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\BotAI.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\BotDrive.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\BotTeam.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\Car.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\GameMode.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\GoalEffect.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="gameplay\MatchState.h">
+      <Filter>gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="main.h">
+    </ClInclude>
+    <ClInclude Include="pch.h">
+    </ClInclude>
+    <ClInclude Include="physics\IPhysicsWorld.h">
+      <Filter>physics</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\NullPhysicsWorld.h">
+      <Filter>physics</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\ArenaScene.h">
+      <Filter>scene</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\TitleScene.h">
+      <Filter>scene</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\ResultScene.h">
+      <Filter>scene</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\SelectScene.h">
+      <Filter>scene</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\VsBotSetupScene.h">
+      <Filter>scene</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\LoadingScene.h">
+      <Filter>scene</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\TitleIntro.h">
+      <Filter>scene</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\MenuBgmDirector.h">
+      <Filter>scene</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\LoadingScreen.h">
+      <Filter>scene</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\GoalExplosionSelectScene.h">
+      <Filter>scene</Filter>
+    </ClInclude>
+    <ClInclude Include="system\AimOrientation.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\BoxDrawer.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\C3DShape.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\CBoxMesh.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\CConeMesh.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\CCylinderMesh.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\CDirectInput.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\CIndexBuffer.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\CLineMesh.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\CMaterial.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\CMesh.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\CMeshRenderer.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\CPolar3D.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\CShader.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\CSphereMesh.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\CTexture.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\MipTexture.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\CTreeNode.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\CVertexBuffer.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\CapsuleDrawer.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\ConeDrawer.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\CylinderDrawer.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\DebugRpcServer.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\TuningStore.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\TuningWindows.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\DebugUI.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\InputBindings.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\InputBindingStore.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\IScene.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\InputManager.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\LineDrawer.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\Logger.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\RandomEngine.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\SceneClassFactory.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\SphereDrawer.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\TriangleDrawer.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\camera.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\collision.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\commontypes.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\cplane.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\dx11helper.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\imgui\imconfig.h">
+      <Filter>system\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="system\imgui\imgui.h">
+      <Filter>system\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="system\imgui\imgui_impl_dx11.h">
+      <Filter>system\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="system\imgui\imgui_impl_win32.h">
+      <Filter>system\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="system\imgui\imgui_internal.h">
+      <Filter>system\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="system\imgui\imstb_rectpack.h">
+      <Filter>system\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="system\imgui\imstb_textedit.h">
+      <Filter>system\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="system\imgui\imstb_truetype.h">
+      <Filter>system\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="system\meshmanager.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\noncopyable.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\renderer.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\scenemanager.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\stb_image.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\stb_perlin.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\transform.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="system\utility.h">
+      <Filter>system</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\BulletPhysicsWorld.h">
+      <Filter>physics</Filter>
+    </ClInclude>
+    <ClInclude Include="physics\CarBallContactHook.h">
+      <Filter>physics</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="shader\GeometryShader.hlsl">
+      <Filter>shader</Filter>
+    </None>
+    <None Include="shader\common.hlsl">
+      <Filter>shader</Filter>
+    </None>
+    <None Include="shader\unlitTexturePS.hlsl">
+      <Filter>shader</Filter>
+    </None>
+    <None Include="shader\unlitTextureVS.hlsl">
+      <Filter>shader</Filter>
+    </None>
+    <None Include="shader\vertexLightingOneSkinVS.hlsl">
+      <Filter>shader</Filter>
+    </None>
+    <None Include="shader\particleVS.hlsl">
+      <Filter>shader</Filter>
+    </None>
+    <None Include="shader\particlePS.hlsl">
+      <Filter>shader</Filter>
+    </None>
+    <None Include="shader\arenaLightingPS.hlsl">
+      <Filter>shader</Filter>
+    </None>
+    <None Include="shader\floorGrassPS.hlsl">
+      <Filter>shader</Filter>
+    </None>
+    <None Include="shader\ballMarkerPS.hlsl">
+      <Filter>shader</Filter>
+    </None>
+    <None Include="shader\ballGoalLineVS.hlsl">
+      <Filter>shader</Filter>
+    </None>
+    <None Include="shader\ballGoalLinePS.hlsl">
+      <Filter>shader</Filter>
+    </None>
+    <None Include="shader\ballOcclusionVS.hlsl">
+      <Filter>shader</Filter>
+    </None>
+    <None Include="shader\shadowDepthVS.hlsl">
+      <Filter>shader</Filter>
+    </None>
+    <None Include="shader\shadowReceive.hlsl">
+      <Filter>shader</Filter>
+    </None>
+    <None Include="shader\floorGrassShadowPS.hlsl">
+      <Filter>shader</Filter>
+    </None>
+    <None Include="shader\arenaLightingShadowPS.hlsl">
+      <Filter>shader</Filter>
+    </None>
+    <None Include="shader\shadowDebugPS.hlsl">
+      <Filter>shader</Filter>
+    </None>
+    <None Include="shader\crowdPS.hlsl">
+      <Filter>shader</Filter>
+    </None>
+    <None Include="shader\crowdVS.hlsl">
+      <Filter>shader</Filter>
+    </None>
+    <None Include="shader\skyVS.hlsl">
+      <Filter>shader</Filter>
+    </None>
+    <None Include="shader\skyPS.hlsl">
+      <Filter>shader</Filter>
+    </None>
+    <None Include="shader\postFullscreenVS.hlsl">
+      <Filter>shader</Filter>
+    </None>
+    <None Include="shader\fxaaPS.hlsl">
+      <Filter>shader</Filter>
+    </None>
+    <None Include="shader\bloomPrefilterPS.hlsl">
+      <Filter>shader</Filter>
+    </None>
+    <None Include="shader\bloomDownPS.hlsl">
+      <Filter>shader</Filter>
+    </None>
+    <None Include="shader\bloomUpPS.hlsl">
+      <Filter>shader</Filter>
+    </None>
+    <None Include="shader\bloomCompositePS.hlsl">
+      <Filter>shader</Filter>
+    </None>
+    <None Include="shader\arenaLightingVS.hlsl">
+      <Filter>shader</Filter>
+    </None>
+    <None Include="shader\vertexLightingPS.hlsl">
+      <Filter>shader</Filter>
+    </None>
+    <None Include="shader\vertexLightingVS.hlsl">
+      <Filter>shader</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\ThirdParty\SimpleMath.h" />
+    <None Include="..\ThirdParty\SimpleMath.inl" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\ThirdParty\SimpleMath.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Game.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="overdrive_arena.ico" />
+  </ItemGroup>
+</Project>

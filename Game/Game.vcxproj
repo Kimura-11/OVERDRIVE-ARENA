@@ -1,0 +1,797 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="ReleaseMT|x64">
+      <Configuration>ReleaseMT</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{F60644BA-B178-55E6-B178-A9DCC0F43149}</ProjectGuid>
+    <RootNamespace>RocketLeagueFramework</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseMT|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='ReleaseMT|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <OutDir>$(SolutionDir)build\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)build\obj\$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(SolutionDir)build\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)build\obj\$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseMT|x64'">
+    <OutDir>$(SolutionDir)build\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)build\obj\$(Platform)\$(Configuration)\$(ProjectName)\</IntDir>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles>pch.h</ForcedIncludeFiles>
+      <AdditionalIncludeDirectories>$(SolutionDir)ThirdParty;C:\bullet3-3.24\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>DebugFastLink</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>C:\bullet3-3.24\build\lib\Debug;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>BulletDynamics_Debug.lib;BulletCollision_Debug.lib;LinearMath_Debug.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>xcopy /Y /I /E "$(ProjectDir)shader" "$(OutDir)shader\"
+xcopy /Y /I /E "$(ProjectDir)assets" "$(OutDir)assets\"</Command>
+      <Message>Copy shader/*.hlsl and assets/ (car model + textures) next to Game.exe (CompileShaderFromFile loads them as "shader/xxx.hlsl" relative to the working directory)</Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles>pch.h</ForcedIncludeFiles>
+      <AdditionalIncludeDirectories>$(SolutionDir)ThirdParty;C:\bullet3-3.24\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>C:\bullet3-3.24\build\lib\Release;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>BulletDynamics.lib;BulletCollision.lib;LinearMath.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>xcopy /Y /I /E "$(ProjectDir)shader" "$(OutDir)shader\"
+xcopy /Y /I /E "$(ProjectDir)assets" "$(OutDir)assets\"</Command>
+      <Message>Copy shader/*.hlsl and assets/ (car model + textures) next to Game.exe (CompileShaderFromFile loads them as "shader/xxx.hlsl" relative to the working directory)</Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='ReleaseMT|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles>pch.h</ForcedIncludeFiles>
+      <AdditionalIncludeDirectories>$(SolutionDir)ThirdParty;C:\bullet3-3.24\src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>C:\bullet3-3.24\build\lib\Release;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>BulletDynamics.lib;BulletCollision.lib;LinearMath.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>xcopy /Y /I /E "$(ProjectDir)shader" "$(OutDir)shader\"
+xcopy /Y /I /E "$(ProjectDir)assets" "$(OutDir)assets\"</Command>
+      <Message>Copy shader/*.hlsl and assets/ (car model + textures) next to Game.exe (CompileShaderFromFile loads them as "shader/xxx.hlsl" relative to the working directory)</Message>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\ThirdParty\SimpleMath.cpp" />
+    <ClCompile Include="AppConfig.cpp" />
+    <ClCompile Include="camera\SpectateCameraRig.cpp" />
+    <ClCompile Include="camera\CameraSettings.cpp" />
+    <ClCompile Include="menu\SettingsStore.cpp" />
+    <ClCompile Include="Application.cpp" />
+    <ClCompile Include="camera\CameraChase.cpp">
+      <!-- Same mojibake fix as system\TuningStore.cpp: the Japanese Tune:: tree names and labels (CameraChase::DrawTuningUI) are used as
+           ImGui text and as settings/Camera.ini keys, so they must survive as UTF-8 bytes in the compiled binary.
+           NOTE: a Camera.ini saved before this setting has Shift-JIS keys and none of its items match any more (they fall back to the defaults). -->
+      <AdditionalOptions>/execution-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles></ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="DebugCommandDispatcher.cpp" />
+    <ClCompile Include="game.cpp" />
+    <ClCompile Include="gameplay\ArenaBackdrop.cpp">
+      <!-- Same fix as gameplay\Arena.cpp: the Japanese Tune:: labels (ArenaBackdrop::DrawTuningUI) are used as ImGui text and as
+           settings/Backdrop.ini keys, so they must survive as UTF-8 bytes in the compiled binary. -->
+      <AdditionalOptions>/execution-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles></ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="gameplay\Arena.cpp">
+      <!-- Same mojibake fix as scene\TitleScene.cpp below: this file's Japanese ImGui labels
+           (Arena::DrawTuningUI) need to survive as UTF-8 bytes in the compiled binary. -->
+      <AdditionalOptions>/execution-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles></ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="gameplay\ArenaGeometry.cpp" />
+    <ClCompile Include="gameplay\CarModel.cpp" />
+    <ClCompile Include="effects\defs\BoostEffectParams.cpp">
+      <!-- Same mojibake fix as gameplay\Car.cpp: the Japanese Tune:: labels (DrawBoostEffectTuningUI) are used as
+           ImGui text and as settings/Effect.ini keys, so they must survive as UTF-8 bytes in the compiled binary. -->
+      <AdditionalOptions>/execution-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles></ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="effects\defs\BoostEffect.cpp" />
+    <ClCompile Include="effects\defs\ImpactSparkEffect.cpp" />
+    <ClCompile Include="effects\defs\ImpactSparkParams.cpp">
+      <!-- Same mojibake fix as effects\defs\BoostEffectParams.cpp: the Japanese Tune:: labels (DrawImpactSparkTuningUI) are used as
+           ImGui text and as settings/Effect.ini keys, so they must survive as UTF-8 bytes in the compiled binary. -->
+      <AdditionalOptions>/execution-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles></ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="effects\defs\JumpEffect.cpp" />
+    <ClCompile Include="effects\defs\JumpEffectParams.cpp">
+      <!-- Same mojibake fix as effects\defs\ImpactSparkParams.cpp: the Japanese Tune:: labels (DrawJumpEffectTuningUI) are used as
+           ImGui text and as settings/Effect.ini keys, so they must survive as UTF-8 bytes in the compiled binary. -->
+      <AdditionalOptions>/execution-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles></ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="gameplay\BallArrow.cpp">
+      <!-- Same mojibake fix as effects\defs\BoostEffectParams.cpp: the Japanese Tune:: labels (BallArrow::DrawTuningUI) are used as
+           ImGui text and as settings/Effect.ini keys, so they must survive as UTF-8 bytes in the compiled binary. -->
+      <AdditionalOptions>/execution-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles></ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="system\ParticleRenderer.cpp" />
+    <ClCompile Include="system\SceneTarget.cpp" />
+    <ClCompile Include="system\RenderSettings.cpp" />
+    <ClCompile Include="sound\WavDecoder.cpp" />
+    <ClCompile Include="sound\NullBackend.cpp" />
+    <ClCompile Include="sound\XAudio2Backend.cpp" />
+    <ClCompile Include="sound\PlaceholderTones.cpp" />
+    <ClCompile Include="sound\SoundBank.cpp" />
+    <ClCompile Include="sound\SoundSettings.cpp" />
+    <ClCompile Include="sound\VoicePool.cpp" />
+    <ClCompile Include="sound\SoundSystem.cpp" />
+    <ClCompile Include="sound\BgmSyncTest.cpp" />
+    <ClCompile Include="sound\SoundRegistry.cpp" />
+    <ClCompile Include="sound\CarLoopController.cpp" />
+    <ClCompile Include="sound\CrowdSoundController.cpp" />
+    <ClCompile Include="post\PostProcess.cpp" />
+    <ClCompile Include="post\PostRegistry.cpp" />
+    <ClCompile Include="post\FxaaPass.cpp" />
+    <ClCompile Include="post\BloomPass.cpp" />
+    <ClCompile Include="system\GlowTarget.cpp" />
+    <ClCompile Include="system\GpuProfiler.cpp" />
+    <ClCompile Include="system\BallOcclusion.cpp" />
+    <ClCompile Include="system\ShadowMap.cpp" />
+    <ClCompile Include="system\ShaderCache.cpp" />
+    <ClCompile Include="system\Hud2D.cpp" />
+    <ClCompile Include="system\DebugDraw3D.cpp" />
+    <ClCompile Include="system\TuningWindows.cpp" />
+    <ClCompile Include="assist\AssistSystem.cpp" />
+    <ClCompile Include="assist\AssistSettings.cpp" />
+    <ClCompile Include="assist\AssistRegistry.cpp" />
+    <ClCompile Include="assist\defs\NoopAssist.cpp" />
+    <ClCompile Include="assist\defs\SteerSlowAssist.cpp" />
+    <ClCompile Include="hud\HudSystem.cpp" />
+    <ClCompile Include="hud\HudRegistry.cpp" />
+    <ClCompile Include="hud\ScoreboardText.cpp" />
+    <ClCompile Include="hud\SpectateHudText.cpp" />
+    <ClCompile Include="hud\KickoffCountdownText.cpp" />
+    <ClCompile Include="hud\elements\KickoffCountdownHud.cpp" />
+    <ClCompile Include="hud\OvertimeBannerText.cpp" />
+    <ClCompile Include="hud\elements\OvertimeBannerHud.cpp" />
+    <ClCompile Include="hud\ReplayHudText.cpp" />
+    <ClCompile Include="hud\NameTagText.cpp" />
+    <ClCompile Include="hud\elements\NameTagHud.cpp" />
+    <ClCompile Include="hud\BallOutlineText.cpp" />
+    <ClCompile Include="hud\elements\BallOutlineHud.cpp" />
+    <ClCompile Include="hud\elements\ReplayHud.cpp" />
+    <ClCompile Include="hud\HudNames.cpp">
+      <!-- The Japanese names and texts of the HUD (you / bot N / team names / skip) are drawn through Hud2D/ImGui as UTF-8, so they must survive as UTF-8 bytes in the compiled binary. -->
+      <AdditionalOptions>/execution-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles></ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="hud\elements\SpectateHud.cpp">
+      <!-- The Japanese bot name and guide text are drawn through Hud2D/ImGui as UTF-8, so they must survive as UTF-8 bytes in the compiled binary. -->
+      <AdditionalOptions>/execution-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles></ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="hud\elements\ScoreboardHud.cpp">
+      <!-- The reset hint text (Japanese) is drawn through Hud2D/ImGui as UTF-8, so it must survive as UTF-8 bytes in the compiled binary. -->
+      <AdditionalOptions>/execution-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles></ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="menu\MenuSystem.cpp" />
+    <ClCompile Include="gameplay\MenuStage.cpp" />
+    <ClCompile Include="gameplay\MenuFlow.cpp" />
+    <ClCompile Include="gameplay\TitleBackdropMatch.cpp" />
+    <ClCompile Include="gameplay\StageDim.cpp" />
+    <ClCompile Include="gameplay\DirectorCamera.cpp" />
+    <ClCompile Include="gameplay\AutoCamera.cpp" />
+    <ClCompile Include="system\InputDevice.cpp" />
+    <ClCompile Include="gameplay\GoalExplosionPrefs.cpp" />
+    <ClCompile Include="gameplay\GoalExplosionPreview.cpp" />
+    <ClCompile Include="menu\MenuInput.cpp" />
+    <ClCompile Include="menu\MenuInputFilter.cpp" />
+    <ClCompile Include="menu\MenuView.cpp" />
+    <ClCompile Include="ui\UiParts.cpp" />
+    <ClCompile Include="menu\ScreenMenu.cpp" />
+    <ClCompile Include="menu\MenuSelfTest.cpp" />
+    <ClCompile Include="menu\PauseMenu.cpp">
+      <!-- Japanese labels (pause menu texts) are drawn through Hud2D/ImGui as UTF-8, so they must survive as UTF-8 bytes in the compiled binary (same fix as the Tune:: labels). -->
+      <AdditionalOptions>/execution-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles></ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="menu\SettingsPages.cpp">
+      <!-- Japanese labels (settings tabs / guide texts) are drawn through Hud2D/ImGui as UTF-8: keep them UTF-8 in the binary. -->
+      <AdditionalOptions>/execution-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles></ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="hud\elements\BoostMeterHud.cpp">
+      <!-- Same mojibake fix as effects\defs\BoostEffectParams.cpp: the Japanese Tune:: labels (BoostMeterHud::DrawTuningUI) are used as
+           ImGui text and as settings/Hud.ini keys, so they must survive as UTF-8 bytes in the compiled binary. -->
+      <AdditionalOptions>/execution-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles></ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="gameplay\GameEvents.cpp" />
+    <ClCompile Include="gameplay\BallTouchHistory.cpp" />
+    <ClCompile Include="gameplay\GoalBlast.cpp" />
+    <ClCompile Include="gameplay\GoalReplay.cpp" />
+    <ClCompile Include="effects\EffectSystem.cpp" />
+    <ClCompile Include="effects\EffectRegistry.cpp" />
+    <ClCompile Include="effects\BoostFxSim.cpp" />
+    <ClCompile Include="effects\WindFxSim.cpp" />
+    <ClCompile Include="effects\defs\SupersonicWindEffect.cpp" />
+    <ClCompile Include="effects\defs\SupersonicWindParams.cpp" />
+    <ClCompile Include="gameplay\ArenaDeco.cpp" />
+    <ClCompile Include="gameplay\ArenaDecoParams.cpp" />
+    <ClCompile Include="gameplay\Crowd.cpp" />
+    <ClCompile Include="gameplay\CrowdMood.cpp" />
+    <ClCompile Include="gameplay\CrowdParams.cpp" />
+    <ClCompile Include="gameplay\GoalFrameBand.cpp" />
+    <ClCompile Include="gameplay\GoalPostHit.cpp" />
+    <ClCompile Include="gameplay\BoostPads.cpp" />
+    <ClCompile Include="gameplay\BoostPadView.cpp" />
+    <ClCompile Include="gameplay\BallMarker.cpp" />
+    <ClCompile Include="gameplay\BallGoalLine.cpp" />
+    <ClCompile Include="effects\defs\ProbeEffect.cpp" />
+    <ClCompile Include="effects\defs\SoftParticleParams.cpp" />
+    <ClCompile Include="effects\defs\GlowParams.cpp" />
+    <ClCompile Include="effects\defs\GoalTextEffect.cpp" />
+    <ClCompile Include="effects\defs\goalexplosion\GoalExplosionCore.cpp" />
+    <ClCompile Include="effects\defs\goalexplosion\GoalExplosionEffect.cpp" />
+    <ClCompile Include="effects\defs\goalexplosion\GoalExplosionParams.cpp" />
+    <ClCompile Include="effects\defs\goalexplosion\GoalExplosionRecipes.cpp" />
+    <ClCompile Include="effects\defs\goalexplosion\GoalExplosionSpecial.cpp" />
+    <ClCompile Include="effects\GoalExplosionSim.cpp" />
+    <ClCompile Include="gameplay\GoalExplosionStyle.cpp">
+      <!-- Japanese display names of the goal explosion kinds (ImGui combo). The save key (GoalExplosionType) is ASCII and saves an index. -->
+      <AdditionalOptions>/execution-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles></ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="gameplay\BallModel.cpp" />
+    <ClCompile Include="gameplay\Ball.cpp">
+      <!-- Same mojibake fix as scene\TitleScene.cpp below: this file's Japanese ImGui label
+           (Ball::DrawTuningUI's "影" TreeNode) needs to survive as UTF-8 bytes in the compiled
+           binary. -->
+      <AdditionalOptions>/execution-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles></ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="gameplay\BotAI.cpp">
+      <!-- The bot code is optimized in Debug too (the jury demo runs a Debug build; a Debug 3v3 frame of the bot team
+           coordinator took up to about 10-17 ms unoptimized). Stepping through these three files in the debugger shows
+           fewer variables. To undo, delete these Debug|x64 items of BotAI.cpp, BotDrive.cpp and BotTeam.cpp. -->
+      <Optimization Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">MaxSpeed</Optimization>
+      <InlineFunctionExpansion Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">AnySuitable</InlineFunctionExpansion>
+      <IntrinsicFunctions Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</IntrinsicFunctions>
+      <BasicRuntimeChecks Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Default</BasicRuntimeChecks>
+      <SupportJustMyCode Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</SupportJustMyCode>
+      <DebugInformationFormat Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">ProgramDatabase</DebugInformationFormat>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(ProjectDir)pch.h</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="gameplay\BotDrive.cpp">
+      <!-- Optimized in Debug too: see the note at gameplay\BotAI.cpp. -->
+      <Optimization Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">MaxSpeed</Optimization>
+      <InlineFunctionExpansion Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">AnySuitable</InlineFunctionExpansion>
+      <IntrinsicFunctions Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</IntrinsicFunctions>
+      <BasicRuntimeChecks Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Default</BasicRuntimeChecks>
+      <SupportJustMyCode Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</SupportJustMyCode>
+      <DebugInformationFormat Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">ProgramDatabase</DebugInformationFormat>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(ProjectDir)pch.h</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="gameplay\BotTeam.cpp">
+      <!-- Optimized in Debug too: see the note at gameplay\BotAI.cpp. -->
+      <Optimization Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">MaxSpeed</Optimization>
+      <InlineFunctionExpansion Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">AnySuitable</InlineFunctionExpansion>
+      <IntrinsicFunctions Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</IntrinsicFunctions>
+      <BasicRuntimeChecks Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Default</BasicRuntimeChecks>
+      <SupportJustMyCode Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</SupportJustMyCode>
+      <DebugInformationFormat Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">ProgramDatabase</DebugInformationFormat>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(ProjectDir)pch.h</ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="gameplay\Car.cpp">
+      <!-- Same mojibake fix as scene\TitleScene.cpp below: this file's Japanese ImGui labels
+           (Car::DrawTuningUI) need to survive as UTF-8 bytes in the compiled binary. -->
+      <AdditionalOptions>/execution-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles></ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="pch.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+      <ForcedIncludeFiles>
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="physics\BulletPhysicsWorldCarBall.cpp" />
+    <ClCompile Include="physics\BulletPhysicsWorld.cpp">
+      <!-- Same mojibake fix as scene\TitleScene.cpp below: this file's Japanese ImGui labels
+           (BulletPhysicsWorld::DrawTuningUI) need to survive as UTF-8 bytes in the compiled
+           binary. Unlike TitleScene.cpp this file's own source is genuinely Shift-JIS (not
+           UTF-8), so /execution-charset:utf-8 here does real re-encoding work: MSVC still
+           correctly auto-detects/reads the Shift-JIS source (this file is not valid UTF-8, so
+           there is no BOM-less ambiguity to worry about), then re-encodes the resulting narrow
+           string literals as UTF-8 for the compiled binary instead of leaving them as Shift-JIS
+           bytes (which is what ImGui needs; comments are unaffected either way since they never
+           reach the binary). -->
+      <AdditionalOptions>/execution-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles></ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="physics\NullPhysicsWorld.cpp" />
+    <ClCompile Include="scene\ArenaScene.cpp">
+      <!-- Same mojibake fix as scene\TitleScene.cpp below: the Key Bindings debug UI added to
+           this file (InputBindings.h labels, e.g. GetCarActionLabel) needs its Japanese
+           ImGui string literals to survive as UTF-8 bytes in the compiled binary. -->
+      <AdditionalOptions>/execution-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles></ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="scene\TitleScene.cpp">
+      <!-- This file's Japanese ImGui::Text() string literals must survive as UTF-8 bytes in the
+           compiled binary, since ImGui itself assumes UTF-8 input. Without this option, MSVC's
+           default narrow-literal execution charset (the system code page, i.e. Shift-JIS on this
+           machine) re-encodes them, and ImGui then misreads the result as UTF-8, producing
+           mojibake. Scoped to just this file so the project's many Shift-JIS-encoded source files
+           (see CLAUDE.md) are unaffected. Also opts out of the shared pch.h precompiled header
+           entirely (PrecompiledHeader + the inherited ForcedIncludeFiles), since MSVC requires
+           every file using a PCH to match the exact charset options the PCH itself was built
+           with; this file doesn't need anything pch.h provides (no Vector3/commontypes.h usage). -->
+      <AdditionalOptions>/execution-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles></ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="scene\ResultScene.cpp">
+      <AdditionalOptions>/execution-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles></ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="scene\SelectScene.cpp">
+      <AdditionalOptions>/execution-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles></ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="scene\GoalExplosionSelectScene.cpp">
+      <AdditionalOptions>/execution-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles></ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="scene\VsBotSetupScene.cpp">
+      <AdditionalOptions>/execution-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles></ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="scene\LoadingScene.cpp" />
+    <ClCompile Include="scene\TitleIntro.cpp" />
+    <ClCompile Include="scene\MenuBgmDirector.cpp" />
+    <ClCompile Include="scene\LoadingScreen.cpp">
+      <AdditionalOptions>/execution-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles></ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="system\BoxDrawer.cpp" />
+    <ClCompile Include="system\C3DShape.cpp" />
+    <ClCompile Include="system\CConeMesh.cpp" />
+    <ClCompile Include="system\CCylinderMesh.cpp" />
+    <ClCompile Include="system\CLineMesh.cpp" />
+    <ClCompile Include="system\CShader.cpp" />
+    <ClCompile Include="system\CTexture.cpp" />
+    <ClCompile Include="system\MipTexture.cpp" />
+    <ClCompile Include="system\CapsuleDrawer.cpp" />
+    <ClCompile Include="system\ConeDrawer.cpp" />
+    <ClCompile Include="system\CylinderDrawer.cpp" />
+    <ClCompile Include="system\DebugRpcServer.cpp" />
+    <ClCompile Include="system\InputBindingStore.cpp" />
+    <ClCompile Include="system\TuningStore.cpp">
+      <!-- Same mojibake fix as effects\defs\BoostEffectParams.cpp: the Japanese status messages (Tune::SaveGroup/LoadGroup/WriteValues) are
+           shown as ImGui text next to the save/load buttons, so they must survive as UTF-8 bytes in the compiled binary.
+           (They are not used as settings keys or file paths.) -->
+      <AdditionalOptions>/execution-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles></ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="system\DebugUI.cpp">
+      <!-- Same mojibake fix as system\TuningStore.cpp: DebugUI.cpp is Shift-JIS (no BOM) and is left as is; the compiler reads it as code page 932
+           and this setting stores the Japanese ImGui text (the F1 hint line, _DEBUG only) as UTF-8 bytes in the compiled binary. -->
+      <AdditionalOptions>/execution-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles></ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="system\Logger.cpp" />
+    <ClCompile Include="system\LineDrawer.cpp" />
+    <ClCompile Include="system\SphereDrawer.cpp" />
+    <ClCompile Include="system\TriangleDrawer.cpp" />
+    <ClCompile Include="system\camera.cpp" />
+    <ClCompile Include="system\collision.cpp" />
+    <ClCompile Include="system\dx11helper.cpp" />
+    <ClCompile Include="system\imgui\imgui.cpp" />
+    <ClCompile Include="system\imgui\imgui_demo.cpp" />
+    <ClCompile Include="system\imgui\imgui_draw.cpp" />
+    <ClCompile Include="system\imgui\imgui_impl_dx11.cpp" />
+    <ClCompile Include="system\imgui\imgui_impl_win32.cpp" />
+    <ClCompile Include="system\imgui\imgui_tables.cpp" />
+    <ClCompile Include="system\imgui\imgui_widgets.cpp" />
+    <ClCompile Include="system\meshmanager.cpp" />
+    <ClCompile Include="system\renderer.cpp" />
+    <ClCompile Include="system\scenemanager.cpp" />
+    <ClCompile Include="system\stb.cpp" />
+    <ClCompile Include="system\stbperlin.cpp" />
+    <ClCompile Include="system\utility.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="AppConfig.h" />
+    <ClInclude Include="Application.h" />
+    <ClInclude Include="resource.h" />
+    <ClInclude Include="camera\CameraChase.h" />
+    <ClInclude Include="camera\SpectateCameraRig.h" />
+    <ClInclude Include="camera\CameraSettings.h" />
+    <ClInclude Include="menu\SettingsStore.h" />
+    <ClInclude Include="DebugCommandDispatcher.h" />
+    <ClInclude Include="fpscontrol.h" />
+    <ClInclude Include="game.h" />
+    <ClInclude Include="gameplay\ArenaBackdrop.h" />
+    <ClInclude Include="gameplay\MenuStage.h" />
+    <ClInclude Include="gameplay\MenuFlow.h" />
+    <ClInclude Include="gameplay\TitleBackdropMatch.h" />
+    <ClInclude Include="gameplay\StageDim.h" />
+    <ClInclude Include="gameplay\DirectorCamera.h" />
+    <ClInclude Include="gameplay\AutoCamera.h" />
+    <ClInclude Include="system\InputDevice.h" />
+    <ClInclude Include="gameplay\MenuStageParams.h" />
+    <ClInclude Include="gameplay\Arena.h" />
+    <ClInclude Include="gameplay\ArenaGeometry.h" />
+    <ClInclude Include="gameplay\ArenaMesh.h" />
+    <ClInclude Include="gameplay\Ball.h" />
+    <ClInclude Include="gameplay\CarModel.h" />
+    <ClInclude Include="gameplay\GameEvents.h" />
+    <ClInclude Include="gameplay\BallTouchHistory.h" />
+    <ClInclude Include="gameplay\GoalBlast.h" />
+    <ClInclude Include="gameplay\GoalReplay.h" />
+    <ClInclude Include="gameplay\KickoffLayout.h" />
+    <ClInclude Include="effects\IEffect.h" />
+    <ClInclude Include="effects\EffectSystem.h" />
+    <ClInclude Include="effects\EffectRegistry.h" />
+    <ClInclude Include="effects\BoostFxSim.h" />
+    <ClInclude Include="effects\WindFxSim.h" />
+    <ClInclude Include="effects\defs\SupersonicWindEffect.h" />
+    <ClInclude Include="effects\defs\SupersonicWindParams.h" />
+    <ClInclude Include="gameplay\ArenaDeco.h" />
+    <ClInclude Include="gameplay\ArenaDecoParams.h" />
+    <ClInclude Include="gameplay\Crowd.h" />
+    <ClInclude Include="gameplay\CrowdMood.h" />
+    <ClInclude Include="gameplay\CrowdParams.h" />
+    <ClInclude Include="gameplay\GoalFrameBand.h" />
+    <ClInclude Include="gameplay\GoalPostHit.h" />
+    <ClInclude Include="gameplay\BoostPads.h" />
+    <ClInclude Include="gameplay\BoostPadView.h" />
+    <ClInclude Include="gameplay\BallMarker.h" />
+    <ClInclude Include="gameplay\BallGoalLine.h" />
+    <ClInclude Include="effects\FxSimHash.h" />
+    <ClInclude Include="effects\ISustainedEffect.h" />
+    <ClInclude Include="effects\defs\BoostEffect.h" />
+    <ClInclude Include="effects\defs\BoostEffectParams.h" />
+    <ClInclude Include="effects\defs\ImpactSparkEffect.h" />
+    <ClInclude Include="effects\defs\ImpactSparkParams.h" />
+    <ClInclude Include="effects\defs\JumpEffect.h" />
+    <ClInclude Include="effects\defs\JumpEffectParams.h" />
+    <ClInclude Include="effects\defs\ProbeEffect.h" />
+    <ClInclude Include="effects\defs\SoftParticleParams.h" />
+    <ClInclude Include="effects\defs\GlowParams.h" />
+    <ClInclude Include="effects\defs\GoalTextEffect.h" />
+    <ClInclude Include="effects\defs\goalexplosion\GoalExplosionCore.h" />
+    <ClInclude Include="effects\defs\goalexplosion\GoalExplosionEffect.h" />
+    <ClInclude Include="effects\defs\goalexplosion\GoalExplosionParams.h" />
+    <ClInclude Include="effects\defs\goalexplosion\GoalExplosionRecipes.h" />
+    <ClInclude Include="effects\EffectArenaInfo.h" />
+    <ClInclude Include="effects\GoalExplosionSim.h" />
+    <ClInclude Include="gameplay\GoalExplosionStyle.h" />
+    <ClInclude Include="gameplay\GoalExplosionPrefs.h" />
+    <ClInclude Include="gameplay\GoalExplosionPreview.h" />
+    <ClInclude Include="gameplay\BallArrow.h" />
+    <ClInclude Include="system\ParticleRenderer.h" />
+    <ClInclude Include="system\SceneTarget.h" />
+    <ClInclude Include="system\RenderSettings.h" />
+    <ClInclude Include="sound\SoundTypes.h" />
+    <ClInclude Include="sound\WavDecoder.h" />
+    <ClInclude Include="sound\IAudioBackend.h" />
+    <ClInclude Include="sound\NullBackend.h" />
+    <ClInclude Include="sound\XAudio2Backend.h" />
+    <ClInclude Include="sound\PlaceholderTones.h" />
+    <ClInclude Include="sound\SoundBank.h" />
+    <ClInclude Include="sound\SoundSettings.h" />
+    <ClInclude Include="sound\VoicePool.h" />
+    <ClInclude Include="sound\SoundSystem.h" />
+    <ClInclude Include="sound\BgmSyncTest.h" />
+    <ClInclude Include="sound\SoundRegistry.h" />
+    <ClInclude Include="sound\CarLoopController.h" />
+    <ClInclude Include="sound\CrowdSoundController.h" />
+    <ClInclude Include="sound\SoundFrameState.h" />
+    <ClInclude Include="gameplay\SupersonicGate.h" />
+    <ClInclude Include="post\IPostPass.h" />
+    <ClInclude Include="post\PostProcess.h" />
+    <ClInclude Include="post\FxaaPass.h" />
+    <ClInclude Include="post\BloomPass.h" />
+    <ClInclude Include="system\GlowTarget.h" />
+    <ClInclude Include="system\GpuProfiler.h" />
+    <ClInclude Include="system\BallOcclusion.h" />
+    <ClInclude Include="system\ShadowMap.h" />
+    <ClInclude Include="system\ShaderCache.h" />
+    <ClInclude Include="system\Hud2D.h" />
+    <ClInclude Include="ui\UiParts.h" />
+    <ClInclude Include="ui\UiTheme.h" />
+    <ClInclude Include="system\DebugDraw3D.h" />
+    <ClInclude Include="hud\IHudElement.h" />
+    <ClInclude Include="hud\ScoreboardText.h" />
+    <ClInclude Include="hud\elements\ScoreboardHud.h" />
+    <ClInclude Include="hud\SpectateHudText.h" />
+    <ClInclude Include="hud\elements\SpectateHud.h" />
+    <ClInclude Include="hud\KickoffCountdownText.h" />
+    <ClInclude Include="hud\elements\KickoffCountdownHud.h" />
+    <ClInclude Include="hud\OvertimeBannerText.h" />
+    <ClInclude Include="hud\elements\OvertimeBannerHud.h" />
+    <ClInclude Include="hud\ReplayHudText.h" />
+    <ClInclude Include="hud\elements\ReplayHud.h" />
+    <ClInclude Include="hud\HudNames.h" />
+    <ClInclude Include="hud\HudVisibility.h" />
+    <ClInclude Include="hud\NameTagText.h" />
+    <ClInclude Include="hud\elements\NameTagHud.h" />
+    <ClInclude Include="hud\BallOutlineText.h" />
+    <ClInclude Include="hud\elements\BallOutlineHud.h" />
+    <ClInclude Include="assist\AssistTypes.h" />
+    <ClInclude Include="assist\IAssist.h" />
+    <ClInclude Include="assist\AssistSystem.h" />
+    <ClInclude Include="assist\AssistSettings.h" />
+    <ClInclude Include="assist\defs\NoopAssist.h" />
+    <ClInclude Include="assist\defs\SteerSlowAssist.h" />
+    <ClInclude Include="hud\HudSystem.h" />
+    <ClInclude Include="menu\MenuTypes.h" />
+    <ClInclude Include="menu\MenuSystem.h" />
+    <ClInclude Include="menu\MenuInput.h" />
+    <ClInclude Include="menu\MenuInputFilter.h" />
+    <ClInclude Include="menu\MenuView.h" />
+    <ClInclude Include="menu\ScreenMenu.h" />
+    <ClInclude Include="menu\IMenuScene.h" />
+    <ClInclude Include="menu\MenuSelfTest.h" />
+    <ClInclude Include="menu\PauseMenu.h" />
+    <ClInclude Include="menu\SettingsPages.h" />
+    <ClInclude Include="hud\elements\BoostMeterHud.h" />
+    <ClInclude Include="gameplay\BallModel.h" />
+    <ClInclude Include="gameplay\CarType.h" />
+    <ClInclude Include="gameplay\BotAI.h" />
+    <ClInclude Include="gameplay\BotDrive.h" />
+    <ClInclude Include="gameplay\BotTeam.h" />
+    <ClInclude Include="gameplay\Car.h" />
+    <ClInclude Include="gameplay\GameMode.h" />
+    <ClInclude Include="gameplay\GoalEffect.h" />
+    <ClInclude Include="gameplay\MatchState.h" />
+    <ClInclude Include="main.h" />
+    <ClInclude Include="pch.h" />
+    <ClInclude Include="physics\BulletPhysicsWorld.h" />
+    <ClInclude Include="physics\CarBallContactHook.h" />
+    <ClInclude Include="physics\IPhysicsWorld.h" />
+    <ClInclude Include="physics\NullPhysicsWorld.h" />
+    <ClInclude Include="scene\ArenaScene.h" />
+    <ClInclude Include="scene\TitleScene.h" />
+    <ClInclude Include="scene\ResultScene.h" />
+    <ClInclude Include="scene\SelectScene.h" />
+    <ClInclude Include="scene\VsBotSetupScene.h" />
+    <ClInclude Include="scene\LoadingScene.h" />
+    <ClInclude Include="scene\TitleIntro.h" />
+    <ClInclude Include="scene\MenuBgmDirector.h" />
+    <ClInclude Include="scene\LoadingScreen.h" />
+    <ClInclude Include="scene\GoalExplosionSelectScene.h" />
+    <ClInclude Include="system\AimOrientation.h" />
+    <ClInclude Include="system\BoxDrawer.h" />
+    <ClInclude Include="system\C3DShape.h" />
+    <ClInclude Include="system\CBoxMesh.h" />
+    <ClInclude Include="system\CConeMesh.h" />
+    <ClInclude Include="system\CCylinderMesh.h" />
+    <ClInclude Include="system\CDirectInput.h" />
+    <ClInclude Include="system\CIndexBuffer.h" />
+    <ClInclude Include="system\CLineMesh.h" />
+    <ClInclude Include="system\CMaterial.h" />
+    <ClInclude Include="system\CMesh.h" />
+    <ClInclude Include="system\CMeshRenderer.h" />
+    <ClInclude Include="system\CPolar3D.h" />
+    <ClInclude Include="system\CShader.h" />
+    <ClInclude Include="system\CSphereMesh.h" />
+    <ClInclude Include="system\CTexture.h" />
+    <ClInclude Include="system\MipTexture.h" />
+    <ClInclude Include="system\CTreeNode.h" />
+    <ClInclude Include="system\CVertexBuffer.h" />
+    <ClInclude Include="system\CapsuleDrawer.h" />
+    <ClInclude Include="system\ConeDrawer.h" />
+    <ClInclude Include="system\CylinderDrawer.h" />
+    <ClInclude Include="system\DebugRpcServer.h" />
+    <ClInclude Include="system\TuningStore.h" />
+    <ClInclude Include="system\TuningWindows.h" />
+    <ClInclude Include="system\DebugUI.h" />
+    <ClInclude Include="system\InputBindings.h" />
+    <ClInclude Include="system\InputBindingStore.h" />
+    <ClInclude Include="system\IScene.h" />
+    <ClInclude Include="system\InputManager.h" />
+    <ClInclude Include="system\LineDrawer.h" />
+    <ClInclude Include="system\Logger.h" />
+    <ClInclude Include="system\RandomEngine.h" />
+    <ClInclude Include="system\SceneClassFactory.h" />
+    <ClInclude Include="system\SphereDrawer.h" />
+    <ClInclude Include="system\TriangleDrawer.h" />
+    <ClInclude Include="system\camera.h" />
+    <ClInclude Include="system\collision.h" />
+    <ClInclude Include="system\commontypes.h" />
+    <ClInclude Include="system\cplane.h" />
+    <ClInclude Include="system\dx11helper.h" />
+    <ClInclude Include="system\imgui\imconfig.h" />
+    <ClInclude Include="system\imgui\imgui.h" />
+    <ClInclude Include="system\imgui\imgui_impl_dx11.h" />
+    <ClInclude Include="system\imgui\imgui_impl_win32.h" />
+    <ClInclude Include="system\imgui\imgui_internal.h" />
+    <ClInclude Include="system\imgui\imstb_rectpack.h" />
+    <ClInclude Include="system\imgui\imstb_textedit.h" />
+    <ClInclude Include="system\imgui\imstb_truetype.h" />
+    <ClInclude Include="system\meshmanager.h" />
+    <ClInclude Include="system\noncopyable.h" />
+    <ClInclude Include="system\renderer.h" />
+    <ClInclude Include="system\scenemanager.h" />
+    <ClInclude Include="system\stb_image.h" />
+    <ClInclude Include="system\stb_perlin.h" />
+    <ClInclude Include="system\transform.h" />
+    <ClInclude Include="system\utility.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="shader\GeometryShader.hlsl" />
+    <None Include="shader\common.hlsl" />
+    <None Include="shader\unlitTexturePS.hlsl" />
+    <None Include="shader\unlitTextureVS.hlsl" />
+    <None Include="shader\vertexLightingOneSkinVS.hlsl" />
+    <None Include="shader\arenaLightingPS.hlsl" />
+    <None Include="shader\floorGrassPS.hlsl" />
+    <None Include="shader\ballMarkerPS.hlsl" />
+    <None Include="shader\ballGoalLineVS.hlsl" />
+    <None Include="shader\ballGoalLinePS.hlsl" />
+    <None Include="shader\ballOcclusionVS.hlsl" />
+    <None Include="shader\shadowDepthVS.hlsl" />
+    <None Include="shader\shadowReceive.hlsl" />
+    <None Include="shader\floorGrassShadowPS.hlsl" />
+    <None Include="shader\arenaLightingShadowPS.hlsl" />
+    <None Include="shader\shadowDebugPS.hlsl" />
+    <None Include="shader\crowdPS.hlsl" />
+    <None Include="shader\crowdVS.hlsl" />
+    <None Include="shader\skyVS.hlsl" />
+    <None Include="shader\skyPS.hlsl" />
+    <None Include="shader\postFullscreenVS.hlsl" />
+    <None Include="shader\fxaaPS.hlsl" />
+    <None Include="shader\bloomPrefilterPS.hlsl" />
+    <None Include="shader\bloomDownPS.hlsl" />
+    <None Include="shader\bloomUpPS.hlsl" />
+    <None Include="shader\bloomCompositePS.hlsl" />
+    <None Include="shader\particleVS.hlsl" />
+    <None Include="shader\particlePS.hlsl" />
+    <None Include="shader\arenaLightingVS.hlsl" />
+    <None Include="shader\vertexLightingPS.hlsl" />
+    <None Include="shader\vertexLightingVS.hlsl" />
+    <None Include="..\ThirdParty\SimpleMath.h" />
+    <None Include="..\ThirdParty\SimpleMath.inl" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Game.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="overdrive_arena.ico" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
